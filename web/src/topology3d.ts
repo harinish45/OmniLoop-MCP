@@ -32,6 +32,8 @@ interface PacketPulse {
   roundTrip: boolean;
 }
 
+const ARC_SEGMENTS = 32;
+
 const STATE_COLORS: Record<BreakerState, number> = {
   CLOSED: 0x10b981,
   HALF_OPEN: 0xf59e0b,
@@ -219,7 +221,7 @@ export class Topology3DScene {
 
       // Curved Bezier arc from Host Core (0,0,0) to server node
       const arcCurve = this.makeArcCurve(pos);
-      const arcPoints = arcCurve.getPoints(36);
+      const arcPoints = arcCurve.getPoints(ARC_SEGMENTS);
       const arcGeo = new THREE.BufferGeometry().setFromPoints(arcPoints);
       const arcMat = new THREE.LineBasicMaterial({
         color: baseColor,
@@ -424,12 +426,18 @@ export class Topology3DScene {
         const selectedScale = vis.serverId === this.selectedServerId ? 1.2 : 1.0;
         vis.group.scale.setScalar(Math.max(hoverScale, selectedScale) + vis.pulseBoost * 0.16);
 
-        // Update arc geometry to follow orbital drift
+        // Update arc geometry in-place to follow orbital drift
         const mid = pos.clone().multiplyScalar(0.5);
         mid.y += 1.25;
         vis.arcCurve.v1.copy(mid);
         vis.arcCurve.v2.copy(pos);
-        vis.arcLine.geometry.setFromPoints(vis.arcCurve.getPoints(32));
+        const posAttr = vis.arcLine.geometry.getAttribute('position') as THREE.BufferAttribute;
+        const pts = vis.arcCurve.getPoints(ARC_SEGMENTS);
+        for (let i = 0; i < pts.length && i < posAttr.count; i++) {
+          const pt = pts[i]!;
+          posAttr.setXYZ(i, pt.x, pt.y, pt.z);
+        }
+        posAttr.needsUpdate = true;
       }
 
       // Ambient telemetry heartbeat every ~1.8s
