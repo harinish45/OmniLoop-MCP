@@ -1,2 +1,9 @@
 node_modules/
 dist/
+web/node_modules/
+web/dist/
+.vercel/
+logs/
+
+.vercel
+.env*

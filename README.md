@@ -5,13 +5,14 @@
 **Enterprise Model Context Protocol Federation Gateway**
 
 [![CI](https://github.com/harinish45/OmniLoop-MCP/actions/workflows/ci.yml/badge.svg)](https://github.com/harinish45/OmniLoop-MCP/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-omniloop--mcp.vercel.app-0891b2?logo=vercel&logoColor=white)](https://omniloop-mcp.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
 [![MCP](https://img.shields.io/badge/MCP-Protocol-6B4FBB)](https://spec.modelcontextprotocol.io)
 
 > *Enterprise MCP server connecting Claude, Gemini, and GPT to real-world tools — Slack, GitHub, databases, and more*
 
-[📋 TODO](TODO.md) · [📄 PRD](PRD.md) · [⚙️ Config](config/)
+[🌐 Live Playground](https://omniloop-mcp.vercel.app) · [📋 TODO](TODO.md) · [📄 PRD](PRD.md) · [⚙️ Config](config/)
 
 </div>
 

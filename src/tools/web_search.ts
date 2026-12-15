@@ -110,7 +110,8 @@ export class WebSearchTool {
     try {
       const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`;
       const response = await fetch(url, {
-        headers: { 'User-Agent': 'OmniLoop-MCP/2.0' }
+        headers: { 'User-Agent': 'OmniLoop-MCP/2.0' },
+        signal: AbortSignal.timeout(2500)
       });
 
       if (!response.ok) {
@@ -176,7 +177,8 @@ export class WebSearchTool {
         headers: {
           'Accept': 'application/json',
           'X-Subscription-Token': apiKey
-        }
+        },
+        signal: AbortSignal.timeout(2500)
       });
 
       if (!response.ok) {
