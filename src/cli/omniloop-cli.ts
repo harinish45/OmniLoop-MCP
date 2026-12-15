@@ -133,20 +133,22 @@ function runBenchmark(): number {
   const iterations = 50_000;
   const start = performance.now();
 
-  let dummy = 0;
+  let digestBytes = 0;
+  let lastDigest = '';
   for (let i = 0; i < iterations; i++) {
-    const hash = createHash('sha256').update(`test::tool::${i}`).digest('hex');
-    dummy += hash.length;
+    lastDigest = createHash('sha256').update(`test::tool::${i}`).digest('hex');
+    digestBytes += lastDigest.length;
   }
 
   const elapsed = performance.now() - start;
   const opsPerSec = Math.round((iterations / elapsed) * 1000);
+  const checksumValid = digestBytes === iterations * 64 && /^[a-f0-9]{64}$/.test(lastDigest);
 
   console.log(`Iterations: ${iterations.toLocaleString()}`);
   console.log(`Elapsed:    ${elapsed.toFixed(2)} ms`);
   console.log(`Throughput: ${opsPerSec.toLocaleString()} ops/sec`);
-  console.log(`Checksum:   ${dummy > 0 ? 'valid' : 'invalid'}`);
-  return 0;
+  console.log(`Checksum:   ${checksumValid ? `valid (${lastDigest.slice(0, 12)}...)` : 'invalid'}`);
+  return checksumValid ? 0 : 1;
 }
 
 // Execute if run as script

@@ -58,12 +58,20 @@ export class GitHubPRTool {
     const args = this.validateArgs(rawArgs);
     const repoIdentifier = `${args.owner}/${args.repo}`;
     const token = args.token ?? process.env['GITHUB_TOKEN'];
-    const isMock = args.mock === true || !token || process.env['OMNILOOP_MOCK_GITHUB'] === 'true';
+    const isMock = args.mock === true || process.env['OMNILOOP_MOCK_GITHUB'] === 'true';
 
     logger.debug({ action: args.action, repo: repoIdentifier, isMock }, 'Executing GitHub PR operation');
 
     if (isMock) {
       return this.executeMock(args);
+    }
+
+    if (!token) {
+      throw new ToolExecutionError(
+        'github_pr',
+        'ERR_MISSING_TOKEN',
+        'GITHUB_TOKEN is required to query the GitHub API. Set GITHUB_TOKEN or pass mock=true explicitly for offline demos.'
+      );
     }
 
     return this.executeApi(args, token);
